@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Evaluasi Laporan Uang Saku Maret 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen pb-20">
+
+    <div class="max-w-6xl mx-auto px-4 pt-8 md:pt-12">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Hasil Evaluasi Laporan Uang Saku
+                </h1>
+                <div class="flex items-center gap-3 mt-3 text-slate-500 font-medium">
+                    <span class="flex items-center gap-1.5 bg-white px-3 py-1 rounded-full shadow-sm border border-slate-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Maret 2026
+                    </span>
+                    <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                    <span class="text-emerald-600 font-bold uppercase tracking-wider text-xs">STADUTA System</span>
+                </div>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="bg-emerald-600 text-white p-5 rounded-3xl shadow-xl shadow-emerald-100 flex items-start gap-4 max-w-md border-b-4 border-emerald-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 shrink-0 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <div>
+                    <h3 class="font-bold text-lg mb-1 italic">Pemberitahuan:</h3>
+                    <p class="text-emerald-50 text-sm leading-relaxed">
+                        Peserta dengan status <span class="font-bold text-white underline decoration-2">Lengkap (Hijau)</span> akan menerima kompensasi pada bulan <span class="font-black text-white">April</span>.
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Total Peserta</p>
+                <div class="text-4xl font-black text-slate-900 mt-1" id="stat-total">0</div>
+            </div>
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-emerald-100 ring-4 ring-emerald-50/50">
+                <p class="text-xs font-bold text-emerald-500 uppercase tracking-widest">Siap Cair (April)</p>
+                <div class="text-4xl font-black text-emerald-600 mt-1" id="stat-lengkap">0</div>
+            </div>
+            <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-amber-100 ring-4 ring-amber-50/50">
+                <p class="text-xs font-bold text-amber-500 uppercase tracking-widest">Belum Lengkap</p>
+                <div class="text-4xl font-black text-amber-600 mt-1" id="stat-belum">0</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200/50 border border-slate-100 overflow-hidden">
+            <!-- Controls -->
+            <div class="p-6 md:p-8 border-b border-slate-50 flex flex-col md:flex-row gap-4 items-center justify-between">
+                <div class="relative w-full md:max-w-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        placeholder="Cari nama atau email..." 
+                        class="w-full pl-12 pr-4 py-4 bg-slate-50 rounded-2xl border-2 border-transparent focus:border-emerald-500 focus:bg-white transition-all outline-none text-slate-700 font-medium shadow-inner"
+                    >
+                </div>
+                
+                <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-100 w-full md:w-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="text-slate-400 w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                    <select id="statusFilter" class="bg-transparent font-bold text-slate-600 outline-none cursor-pointer py-2 w-full">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Lengkap">Lengkap</option>
+                        <option value="Belum Lengkap">Belum Lengkap</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table Container -->
+            <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/50 text-slate-400 text-[10px] uppercase font-black tracking-widest border-b border-slate-100">
+                            <th class="px-8 py-5">Peserta</th>
+                            <th class="px-8 py-5">Status</th>
+                            <th class="px-8 py-5">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-50">
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-20 text-center">
+                <div class="bg-slate-50 inline-flex p-6 rounded-full mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <p class="text-slate-400 font-medium italic">Tidak ada data yang cocok dengan pencarian Anda.</p>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="p-6 bg-slate-50/50 border-t border-slate-50 text-center">
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em]">
+                    Sistem Sinkronisasi Spreadsheet STADUTA • Terbit Maret 2026
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const participants = [
+            { nama: "Icha Ayu Bulan Anggraningrum", email: "ichaayubulan2@gmail.com", status: "Lengkap", catatan: "profil disetujui, tapi ternyata medsos belum lengkap" },
+            { nama: "Arva Bintang Bernadine", email: "bukanbintz@gmail.com", status: "Lengkap", catatan: "profil disetujui, tapi ternyata medsos belum lengkap" },
+            { nama: "Naufalia Muftiasih", email: "naufaliamuftiasih@gmail.com", status: "Belum Lengkap", catatan: "-" },
+            { nama: "Sri Ramadhani", email: "urfavoritecici@gmail.com", status: "Lengkap", catatan: "aktif tapi streak ga aktif" },
+            { nama: "Dian Tri Nugroho", email: "diantrinugroho02@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Alvino Faris Wibowo", email: "jayafariswibowo@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Namira Arva Putri Lesmana", email: "naminaminamira2@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Ozzoea Sheri Oktavia", email: "oktaviaozzora@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Taniya Nur Handini", email: "haditohadi29@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Cantika Ade Utami", email: "cantikacacaade1301@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Bunga Rahma Aulia", email: "bungarahmauiyah@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Aura Sheila Gitya Putri", email: "rachelaraptri@gmail.com", status: "Belum Lengkap", catatan: "profil lengkap tapi tidak dilaporkan" },
+            { nama: "Mei Santika", email: "meiisantikaa428@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Dzakia Dyani", email: "zakiadyani949@gmail.com", status: "Lengkap", catatan: "profil baru dilaporkan saat pencairan" },
+            { nama: "Evita Anggreani", email: "agevita6@gmail.com", status: "Lengkap", catatan: "terdata aktif tapi streak tidak muncul" },
+            { nama: "Khansa Ardianeta Caroline", email: "khansaardianetacaroline@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Zulfa Ni'Mah Auliya", email: "auliyazulfanimah@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Silvia Sessi Lita Sari Miss Julliana", email: "silpiacilpi@gmail.com", status: "Belum Lengkap", catatan: "tugas wajib yang di kerjakan dan diterima hanya 1" },
+            { nama: "Rosella Ayu Putri", email: "putrirosela1@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Najmi Tsaaqib Abdullah", email: "najmi.zaqibabdullah@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Nabila Azzahra", email: "na3803010@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Dina Depurki Padma Pertiwi", email: "ddepurki@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Aisyah Zhah Rotus Syita Edi Sumarno", email: "zahroaisyah518@gmail.com", status: "Lengkap", catatan: "medsos belum lengkap dan profil belum di aktifkan" },
+            { nama: "Muhammad Daffa Ardiansyah", email: "dafaardi321@gmail.com", status: "Lengkap", catatan: "tertulis aktif tapi streak tidak muncul" },
+            { nama: "Bilqis Auliana Aiswari", email: "ciciscyz@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Juliana Sastitalisa Putri", email: "putrijuliana15541@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Dinda Nur Alviani", email: "d6122353@gmail.com", status: "Belum Lengkap", catatan: "tugas yang dikerjakan sampe tgl pembagian uang saku cuma sedikit" },
+            { nama: "Ivon Ika Yunianti", email: "ivonikayunianty@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Parmada Febriyanti", email: "permadafebriyanti@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Angel Alvina Marsha", email: "angelalvinamarsha28@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Indy Ridha Aulia Rahma", email: "indyridha@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Sabrina Ainun Huriyyah", email: "sabrina878.ann@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Elisabeth Novellia Ristantri", email: "elisabethnovelliaristantri@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Jihan Putri Dzahabiyyah", email: "jihanputri0456@gmail.com", status: "Belum Lengkap", catatan: "tugas wajib yang dikerjakan cuman sedikit" },
+            { nama: "Mufida Alima Dzikri", email: "mufidaxtjkt32024@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Annanda Aulya Revyliana Antalia Putri", email: "annandaaulya@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Muhammad Al Riva", email: "alrifamuhammad@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Luluk Putri Sakinah", email: "pluluk813@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Fany Khoerunnisya", email: "fanykh1701@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Komang Dyra Thryaswara", email: "triakomang435@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Iftitah Laila Nurrofi Rizki", email: "iftitahlaila001@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Intan Maharani", email: "panjinakal45@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Nurmey Widi Hastati", email: "nurmeywidihastati@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Ni Kadek Rani Kusuma Dewi", email: "ranikusumadewi20@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Putri Meysa", email: "putrimeysa316@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Janessa Diana Putri", email: "janessadianaputri16@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Ika Rinda Kusumawardani", email: "rindhawardhani71@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Safira Amalia Nur Laila", email: "ameliasafira225@gmail.com", status: "Belum Lengkap", catatan: "no rek salah" },
+            { nama: "Mifzal Kenzie Dhanendro", email: "kenz1kan3ki@gmail.com", status: "Lengkap", catatan: "kurang link sosmednya" },
+            { nama: "Sheril Agustivan Alvikam", email: "sherilsherilagustivan@gmail.com", status: "Lengkap", catatan: "kurang link sosmednya" },
+            { nama: "Ketut Anisabela", email: "ketutanisabella@gmail.com", status: "Belum Lengkap", catatan: "profil blm lengkap, tugas yang dikerjakan cuma sedikit" },
+            { nama: "Dalipah", email: "dalipahd428@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Selfi Maulidah Melani", email: "selfimaulida738@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Nabila Khansa Ramadhani", email: "khanzanabila559@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Anis Dhiya Salsabil", email: "anissdhiyyasalsabil@gmail.com", status: "Belum Lengkap", catatan: "tidak login akun staduta" },
+            { nama: "Nur Anida Khasna", email: "nur.anida543@sma.belajar.id", status: "Lengkap", catatan: "-" },
+            { nama: "Laverda Deana Arlian", email: "verdaarlian@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Dhinda Agistha Cristovani Devana Yusmaniar", email: "dindaagisth09@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Farhatun Nisya", email: "farhatunnisya95@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Hafizah Maulidyah", email: "maulidiyahhafizah@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Venisia May Isnaini", email: "venimay59@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Putri Maulida", email: "putrimauliida2.3@gmail.com", status: "Belum Lengkap", catatan: "profil belom diisi" },
+            { nama: "Azza Tsania Salsabila", email: "tsasalsabila7788@gmail.com", status: "Belum Lengkap", catatan: "profil belom diisi" },
+            { nama: "Elsa Kharisma Rizqi", email: "elsakharisma93@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Devi Kirana", email: "devikirana359@gmail.com", status: "Belum Lengkap", catatan: "belum login akun staduta" },
+            { nama: "Meylani Kusumaning Kiyas", email: "lanifarel2@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Dila Hadijah", email: "dilahadijah407@gmail.com", status: "Lengkap", catatan: "profil masih dikerjakan" },
+            { nama: "Muhammad Fawwaz Rizqullah", email: "fawwazfawwaz820@gmail.com", status: "Lengkap", catatan: "-" },
+            { nama: "Muhammad Alvin Sahrur Roni", email: "ronialvin745@gmain.com", status: "Lengkap", catatan: "-" }
+        ];
+
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const emptyState = document.getElementById('emptyState');
+
+        function updateStats(data) {
+            document.getElementById('stat-total').innerText = data.length;
+            document.getElementById('stat-lengkap').innerText = data.filter(i => i.status === 'Lengkap').length;
+            document.getElementById('stat-belum').innerText = data.filter(i => i.status === 'Belum Lengkap').length;
+        }
+
+        function renderTable() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = statusFilter.value;
+
+            const filtered = participants.filter(p => {
+                const matchesSearch = p.nama.toLowerCase().includes(searchTerm) || p.email.toLowerCase().includes(searchTerm);
+                const matchesFilter = filterValue === 'Semua' || p.status === filterValue;
+                return matchesSearch && matchesFilter;
+            });
+
+            tableBody.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(p => {
+                    const statusClass = p.status === 'Lengkap' 
+                        ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' 
+                        : 'bg-amber-50 text-amber-700 ring-amber-200';
+                    
+                    const statusIcon = p.status === 'Lengkap'
+                        ? `<svg class="w-3.5 h-3.5 fill-emerald-500 text-white" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`
+                        : `<svg class="w-3.5 h-3.5 fill-amber-500 text-white" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>`;
+
+                    const row = `
+                        <tr class="hover:bg-slate-50/80 transition-all cursor-default">
+                            <td class="px-8 py-6">
+                                <div class="font-bold text-slate-800 text-base">${p.nama}</div>
+                                <div class="text-xs text-slate-400 font-medium mt-0.5">${p.email}</div>
+                            </td>
+                            <td class="px-8 py-6">
+                                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full ${statusClass} text-xs font-black ring-1">
+                                    ${statusIcon} ${p.status.toUpperCase()}
+                                </span>
+                            </td>
+                            <td class="px-8 py-6">
+                                <div class="text-sm ${p.catatan === '-' ? 'text-slate-300 italic' : 'text-slate-500 font-medium'} max-w-xs leading-relaxed">
+                                    ${p.catatan}
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                    tableBody.insertAdjacentHTML('beforeend', row);
+                });
+            }
+            updateStats(participants);
+        }
+
+        searchInput.addEventListener('input', renderTable);
+        statusFilter.addEventListener('change', renderTable);
+
+        // Initial Render
+        renderTable();
+    </script>
+</body>
+</html>
